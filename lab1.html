@@ -1,1 +1,19 @@
-<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Реєстрація</title><style>*{box-sizing:border-box}body{margin:0;font:16px Segoe UI,sans-serif;color:#152842}button,input,textarea{font:inherit}button{cursor:pointer}</style><body><link rel="stylesheet" href="style.css"><form method="post" action="#" onsubmit="return false"><a href="index.html">← Роботи</a><h1>Реєстрація</h1><p>Демо. Вводьте лише вигадані дані.</p><label>Ім’я<input name="first" type="text" required></label><label>Прізвище<input name="last" type="text" required></label><label>Електронна пошта<input name="email" type="email" required></label><label>Пароль<input name="password" type="password" required></label><label>Повторіть пароль<input name="repeat" type="password" required></label><label>Дата народження<input name="birth" type="date" ></label><input name="submit" type="submit" value="Перевірити"><output></output></form><script>document.querySelector('form').onsubmit=e=>{e.preventDefault();let f=e.target;f.querySelector('output').textContent=f.password.value===f.repeat.value?'Перевірено локально. Дані не надіслано.':'Паролі не збігаються'}</script></body></html>
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Реєстрація</title><style>*{box-sizing:border-box}body{margin:0;font:16px Segoe UI,sans-serif;color:#152842}button,input,textarea{font:inherit}button{cursor:pointer}</style><body><link rel="stylesheet" href="style.css"><form method="post" action="https://webhook.site/" autocomplete="off" referrerpolicy="no-referrer" onsubmit="return false"><a href="index.html#l">← Роботи</a><h1>Реєстрація</h1><p>Навчальна форма. Для тестування використовуйте лише вигадані дані. На сервер надсилається тільки фіксований тестовий приклад.</p><details open><summary>Налаштувати тестовий POST</summary><p>Відкрийте <a href="https://webhook.site/" target="_blank" rel="noreferrer">Webhook.site</a> та вставте власну адресу «Your unique URL». Без адреси доступний локальний перегляд запиту.</p><label>Адреса тесту<input id="endpoint" type="url" placeholder="https://webhook.site/…" autocomplete="off"></label></details><label>Ім’я<input name="first" type="text" required></label><label>Прізвище<input name="last" type="text" required></label><label>Електронна пошта<input name="email" type="email" required></label><label>Пароль<input name="password" type="password" required></label><label>Повторіть пароль<input name="repeat" type="password" required></label><label>Дата народження<input name="birth" type="date" ></label><input name="submit" type="submit" value="Надіслати тест"><output aria-live="polite"></output><pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></form><script>
+const form=document.querySelector('form'), url=document.querySelector('#endpoint'), notice=document.querySelector('output');
+const example={first:'Demo',last:'Student',email:'demo@example.com',password:'DEMO-ONLY',repeat:'DEMO-ONLY',birth:'2000-01-01'};
+function configure(){
+ const valid=/^https:\/\/webhook[.]site\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(url.value.trim());
+ url.setCustomValidity(url.value&&!valid?'Скопіюйте повну адресу Webhook.site з UUID':'');
+ form.action=valid?url.value.trim():'https://webhook.site/';
+ return valid;
+}
+url.oninput=configure;
+form.onsubmit=async e=>{
+ e.preventDefault();
+ if(form.elements.password.value!==form.elements.repeat.value){notice.textContent='Паролі не збігаються';return}
+ document.querySelector('pre').textContent=JSON.stringify(example,null,2);
+ if(!configure()){notice.textContent='Локальний перегляд POST. Для надсилання додайте адресу тесту.';return}
+ try{await fetch(form.action,{method:'POST',body:new URLSearchParams(example),credentials:'omit',mode:'no-cors',referrerPolicy:'no-referrer',redirect:'error'});notice.textContent='Перевірте тестовий POST у вкладці Webhook.site.'}
+ catch{notice.textContent='Не вдалося надіслати запит. Перевірте адресу та підключення.'}
+};
+</script></body></html>
