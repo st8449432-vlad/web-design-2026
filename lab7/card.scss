@@ -1,0 +1,10 @@
+$pine:#082e31;
+$gold:#d7ba75;
+$paper:#fff8dd;
+$serif:Georgia;
+body{background:$pine;color:$paper;display:grid;min-height:100vh;place-items:center;margin:0}
+.card{padding:6vw;text-align:center;background:radial-gradient(ellipse at bottom,#1b5850,transparent 70%);border:1px solid $gold;margin:5vw}
+.card__year{font:clamp(68px,16vw,200px) $serif;letter-spacing:-.05em;color:$gold}
+.card__wish{font:italic clamp(19px,3vw,36px) $serif}
+.card__sky{font-size:34px;letter-spacing:.25em;color:$gold}
+.card__title{font:600 clamp(22px,4vw,56px) $serif}
